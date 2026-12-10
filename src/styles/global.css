@@ -7,11 +7,6 @@
   License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
  */
 
- @font-face {
-    font-family: "Rosario";
-    src: url('../assets/fonts/Rosario.ttf') format("truetype");
-    font-display: swap;
-}
 :root {
 	--accent: #BF1238;
 	--accent-dark: #BF1238;
@@ -33,7 +28,7 @@
 	text-align: justify;
 }
 body {
-	font-family: 'Rosario';
+	font-family: var(--font-rosario), system-ui, -apple-system, sans-serif;
 	margin: 0;
 	padding: 0;
 	text-align: left;

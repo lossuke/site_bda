@@ -1,6 +1,5 @@
 import type { ImageMetadata } from 'astro';
 import { getEntry } from 'astro:content';
-import ExhibitionImage from '../assets/article_dagoma_harty/cover.jpg';
 import ExhibitionImage1 from '../assets/adresses/ad1.jpg';
 import ExhibitionImage2 from '../assets/adresses/ad2.png';
 import ExhibitionImage3 from '../assets/adresses/ad3.png';
@@ -40,10 +39,10 @@ export async function getAddresses(): Promise<Address[]> {
   auteur: "",
   venue: 'GALERIE PIERRE CORNETTE DE SAINT-CYR',
   address: '29 Avenue Franklin D. Roosevelt, 75008 Paris',
-  description: "Une des expositions les plus poétiques de cet automne où l'artiste sud-Africane peint sur du paipier dentelle, un marqueur de son histoire famillilale.",
+  description: "Une des expositions les plus poétiques de cet automne où l'artiste sud-africaine peint sur du papier dentelle, un marqueur de son histoire familiale.",
   price: 'Entrée libre',
   image: ExhibitionImage1,
-  imageAlt: "Une des expositions les plus poétiques de cet automne où l'artiste sud-Africane peint sur du paipier dentelle, un marqueur de son histoire famillilale.",
+  imageAlt: "Exposition Our Dreams Began to Chase Us Back à la Galerie Pierre Cornette de Saint-Cyr",
   startsAt: '2026-10-19',
   endsAt: '2026-12-19',
   coordinates: [48.867154, 2.309544],
@@ -57,7 +56,7 @@ export async function getAddresses(): Promise<Address[]> {
   description: 'Une courte présentation du lieu ou de l’exposition.',
   price: 'Entrée libre',
   image: ExhibitionImage2,
-  imageAlt: "Une des expositions les plus poétiques de cet automne où l'artiste sud-Africane peint sur du paipier dentelle, un marqueur de son histoire famillilale.",
+  imageAlt: "Exposition Estampes choisies à la Galerie Lelong",
   startsAt: '2026-10-19',
   endsAt: '2026-12-19',
   coordinates: [48.876819, 2.312659],
@@ -71,7 +70,7 @@ export async function getAddresses(): Promise<Address[]> {
   description: 'Une courte présentation du lieu ou de l’exposition.',
   price: 'Entrée libre',
   image: ExhibitionImage3,
-  imageAlt: "Une des expositions les plus poétiques de cet automne où l'artiste sud-Africane peint sur du paipier dentelle, un marqueur de son histoire famillilale.",
+  imageAlt: "Exposition The Venice Paintings de David Salle chez Thaddaeus Ropac à Pantin",
   startsAt: '2026-10-21',
   endsAt: '2026-12-23',
   coordinates: [48.899492, 2.407799],
@@ -85,7 +84,7 @@ export async function getAddresses(): Promise<Address[]> {
   description: 'Une courte présentation du lieu ou de l’exposition.',
   price: 'Entrée libre',
   image: ExhibitionImage4,
-  imageAlt: "Une des expositions les plus poétiques de cet automne où l'artiste sud-Africane peint sur du paipier dentelle, un marqueur de son histoire famillilale.",
+  imageAlt: "Exposition Winter Sun de Jordan Casteel chez Thaddaeus Ropac à Paris",
   startsAt: '2026-10-21',
   endsAt: '2026-12-23',
   coordinates: [48.860265, 2.363881],
@@ -99,7 +98,7 @@ export async function getAddresses(): Promise<Address[]> {
   description: 'Une courte présentation du lieu ou de l’exposition.',
   price: '10€',
   image: ExhibitionImage5,
-  imageAlt: "Une des expositions les plus poétiques de cet automne où l'artiste sud-Africane peint sur du paipier dentelle, un marqueur de son histoire famillilale.",
+  imageAlt: "Exposition LOOK ! 40 ans de mode au Musée des Arts Décoratifs",
   startsAt: '2026-10-21',
   endsAt: '2027-04-04',
   coordinates: [48.863360, 2.333166],

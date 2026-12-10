@@ -9,6 +9,28 @@ const addresses = await getAddresses();
 const mapAddresses = addresses.map(({ id, title, venue, address, coordinates }) => ({
 	id, title, venue, address, coordinates,
 }));
+
+const addressesJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ItemList',
+	name: 'Nos adresses culturelles à Paris',
+	itemListElement: addresses.map((place, index) => ({
+		'@type': 'ListItem',
+		position: index + 1,
+		item: {
+			'@type': 'ExhibitionEvent',
+			name: place.title,
+			description: place.description,
+			...(place.startsAt ? { startDate: place.startsAt } : {}),
+			...(place.endsAt ? { endDate: place.endsAt } : {}),
+			location: {
+				'@type': 'Place',
+				name: place.venue,
+				address: place.address,
+			},
+		},
+	})),
+};
 ---
 
 <!doctype html>
@@ -17,6 +39,7 @@ const mapAddresses = addresses.map(({ id, title, venue, address, coordinates }) 
 		<BaseHead
 			title="Nos adresses | Bureau des Arts et Cultures de Télécom Paris"
 			description="Retrouve les expositions et les adresses culturelles du BDA sur une carte de Paris."
+			jsonLd={addressesJsonLd}
 		/>
 	</head>
 	<body>
@@ -114,7 +137,7 @@ const mapAddresses = addresses.map(({ id, title, venue, address, coordinates }) 
 		font-weight: 700;
 	}
 	.address-map :global(.address-marker.is-selected) { background: #222939; outline: 3px solid var(--accent); }
-	.address-map :global(.leaflet-popup-content) { font-family: 'Rosario', sans-serif; font-size: 15px; }
+	.address-map :global(.leaflet-popup-content) { font-family: var(--font-rosario), system-ui, sans-serif; font-size: 15px; }
 	.address-map :global(.leaflet-popup-content p) { margin: 0.5rem 0 0; }
 	.map-status { min-height: 2.8em; margin: 0.75rem 0 0.25rem; font-size: 0.85rem; line-height: 1.4; }
 	.external-map-link { align-self: flex-start; font-size: 0.8rem; text-underline-offset: 0.2em; }

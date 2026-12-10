@@ -6,16 +6,57 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import { Titre } from '../consts';
+import { isBlogPostListed } from '../utils/blog-visibility';
 import '../styles/image-carousel.css';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage, Auteur } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, Auteur, theme } = Astro.props;
+const listed = isBlogPostListed(pubDate);
+const siteOrigin = Astro.site ?? Astro.url;
+const pageUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+
+const articleJsonLd: Record<string, unknown> = {
+	'@context': 'https://schema.org',
+	'@type': 'BlogPosting',
+	headline: title,
+	description,
+	inLanguage: 'fr-FR',
+	datePublished: pubDate.toISOString(),
+	...(updatedDate ? { dateModified: updatedDate.toISOString() } : {}),
+	...(heroImage ? { image: new URL(heroImage.src, siteOrigin).toString() } : {}),
+	...(theme ? { articleSection: theme } : {}),
+	author: Auteur
+		? { '@type': 'Person', name: Auteur }
+		: { '@type': 'Organization', name: Titre },
+	publisher: {
+		'@type': 'Organization',
+		name: Titre,
+		url: siteOrigin.toString(),
+	},
+	mainEntityOfPage: {
+		'@type': 'WebPage',
+		'@id': pageUrl,
+	},
+};
 ---
 
+<!doctype html>
 <html lang="fr">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead
+			title={`${title} | BDA Télécom Paris`}
+			description={description}
+			image={heroImage}
+			imageAlt={title}
+			type="article"
+			publishedTime={pubDate}
+			modifiedTime={updatedDate}
+			author={Auteur}
+			noindex={!listed}
+			jsonLd={listed ? articleJsonLd : undefined}
+		/>
 		<style>
 			main {
 				width: 100%;
@@ -65,23 +106,30 @@ const { title, description, pubDate, updatedDate, heroImage, Auteur } = Astro.pr
 		<main>
 			<article>
 				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
+					{heroImage && (
+						<Image
+							width={1020}
+							height={510}
+							src={heroImage}
+							alt={title}
+							loading="eager"
+							fetchpriority="high"
+						/>
+					)}
 				</div>
 				<div class="prose">
 					<div class="title">
 						<div class="date">
-							
 							<FormattedDate date={pubDate} />
 							{
 								updatedDate && (
 									<div class="last-updated-on">
-										Last updated on <FormattedDate date={updatedDate} />
+										Mis à jour le <FormattedDate date={updatedDate} />
 									</div>
 								)
 							}
 						</div>
 						<h1>{title}</h1>
-						
 						<hr />
 					</div>
 					<slot />

@@ -1,6 +1,6 @@
 ---
-title: "La mode Japonaise à travers deux créateurs iconiques "
-description: "Deux mosaïques et un carrousel à réutiliser dans vos articles Markdown avec les photographies de la galerie."
+title: "La mode japonaise à travers deux créateurs iconiques"
+description: "Découvrez l'avant-garde de la mode japonaise à travers deux créateurs majeurs : Rei Kawakubo (Comme des Garçons) et Issey Miyake."
 pubDate: '2026-11-23'
 theme: 'Mode'
 Auteur: 'Loam ADELAKOUN'

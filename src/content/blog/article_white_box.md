@@ -1,6 +1,6 @@
 ---
 title: "Qu'est-ce que la White Box ?"
-description: "Je vous invite à travres 3 oeuvres d'art à découvrir la représsion policière au cours du 19e siècle et du début 20e"
+description: "Origines, esthétique et enjeux du « white cube » dans les galeries d'art contemporain, théorisé par Brian O'Doherty."
 pubDate: '2026-10-17'
 heroImage: '../../assets/article_white_box/cover.png'
 Auteur: 'Loam ADELAKOUN'

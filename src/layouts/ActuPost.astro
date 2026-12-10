@@ -1,21 +1,62 @@
 ---
-import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import ArticleSignature from '../components/ArticleSignature.astro';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import { Titre } from '../consts';
 import '../styles/image-carousel.css';
 
-type Props = CollectionEntry<'Actus'>['data'];
+type Props = CollectionEntry<'Actus'>['data'] & {
+	noindex?: boolean;
+	canonicalPath?: string;
+};
 
-const { title, description, pubDate, updatedDate, Auteur } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, Auteur, noindex = false, canonicalPath } = Astro.props;
+const siteOrigin = Astro.site ?? Astro.url;
+const pageUrl = new URL(canonicalPath ?? Astro.url.pathname, siteOrigin).toString();
+
+const actuJsonLd: Record<string, unknown> = {
+	'@context': 'https://schema.org',
+	'@type': 'NewsArticle',
+	headline: title,
+	description,
+	inLanguage: 'fr-FR',
+	datePublished: pubDate.toISOString(),
+	...(updatedDate ? { dateModified: updatedDate.toISOString() } : {}),
+	...(heroImage ? { image: new URL(heroImage.src, siteOrigin).toString() } : {}),
+	author: Auteur
+		? { '@type': 'Person', name: Auteur }
+		: { '@type': 'Organization', name: Titre },
+	publisher: {
+		'@type': 'Organization',
+		name: Titre,
+		url: siteOrigin.toString(),
+	},
+	mainEntityOfPage: {
+		'@type': 'WebPage',
+		'@id': pageUrl,
+	},
+};
 ---
 
+<!doctype html>
 <html lang="fr">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead
+			title={`${title} | BDA Télécom Paris`}
+			description={description}
+			image={heroImage}
+			imageAlt={title}
+			type="article"
+			publishedTime={pubDate}
+			modifiedTime={updatedDate}
+			author={Auteur}
+			noindex={noindex}
+			canonicalPath={canonicalPath}
+			jsonLd={noindex ? undefined : actuJsonLd}
+		/>
 		<style>
 			main {
 				width: 100%;
@@ -64,12 +105,11 @@ const { title, description, pubDate, updatedDate, Auteur } = Astro.props;
 				<div class="prose">
 					<div class="title">
 						<div class="date">
-							
 							<FormattedDate date={pubDate} />
 							{
 								updatedDate && (
 									<div class="last-updated-on">
-										Last updated on <FormattedDate date={updatedDate} />
+										Mis à jour le <FormattedDate date={updatedDate} />
 									</div>
 								)
 							}

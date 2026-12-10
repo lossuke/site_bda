@@ -6,6 +6,13 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 
+interface Props {
+	noindex?: boolean;
+	canonicalPath?: string;
+}
+
+const { noindex = false, canonicalPath } = Astro.props;
+
 // Remplace les deux images importées ci-dessus pour personnaliser la page.
 const instagramUrl = 'https://www.instagram.com/bda_telecomparis/';
 ---
@@ -16,6 +23,8 @@ const instagramUrl = 'https://www.instagram.com/bda_telecomparis/';
 		<BaseHead
 			title="Contact | Bureau des Arts et Cultures de Télécom Paris"
 			description="Une question, une idée ou un projet ? Contacte le Bureau des Arts et Cultures de Télécom Paris."
+			noindex={noindex}
+			canonicalPath={canonicalPath}
 		/>
 	</head>
 	<body>
